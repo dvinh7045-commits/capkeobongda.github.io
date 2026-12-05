@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cáp Kèo Sân Bóng</title>
+<style>
+:root{--bg:#f4f7f2;--card:#fff;--tx:#14231a;--mu:#5d6d63;--ac:#16a34a;--ac2:#0f7a37;--bd:#dbe4dc;--warn:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1511;--card:#17211b;--tx:#e9f2ec;--mu:#9bb0a2;--ac:#22c55e;--ac2:#16a34a;--bd:#263329}}
+:root[data-theme="dark"]{--bg:#0e1511;--card:#17211b;--tx:#e9f2ec;--mu:#9bb0a2;--ac:#22c55e;--ac2:#16a34a;--bd:#263329}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h1{font-size:1.4rem;margin:0}
+h1 span{color:var(--ac)}
+.sub{color:var(--mu);font-size:.9rem;margin:2px 0 0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+.btn:active{background:var(--ac2)}
+.btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input,select{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.team{font-weight:700;font-size:1.05rem}
+.time{font-weight:600;color:var(--ac);white-space:nowrap;text-align:right;font-size:.95rem}
+.meta{color:var(--mu);font-size:.9rem;margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;font-size:.8rem}
+.contact{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);border:1px dashed var(--ac);font-size:.95rem}
+.contact a{color:var(--ac);font-weight:700}
+.empty{text-align:center;color:var(--mu);padding:32px 0}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--tx)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.form{padding:16px;display:grid;gap:10px}
+.form h2{margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:.85rem;color:var(--mu);display:block;margin-bottom:3px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.vip{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
+.ad{display:block;text-align:center;padding:14px;border:1px dashed var(--bd);border-radius:12px;background:var(--card);color:var(--mu);font-size:.9rem;text-decoration:none;margin:12px 0}
+.ad small{display:block;font-size:.7rem;opacity:.7;margin-bottom:2px}
+.ad b{color:var(--tx)}
+details.price{margin-top:20px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+details.price summary{font-weight:700;cursor:pointer}
+details.price ul{padding-left:18px;margin:10px 0}
+.note{font-size:.8rem;color:var(--mu);text-align:center;margin:20px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>⚽ Cáp Kèo <span>Sân Bóng</span></h1>
+    <p class="sub">Đăng kèo, tìm đối, đá liền tay.</p>
+  </div>
+  <button class="btn" id="openBtn">+ Đăng kèo</button>
+</header>
+<div id="topAd"></div>
+
+<div class="bar" id="types">
+  <button class="chip on" data-t="all">Tất cả</button>
+  <button class="chip" data-t="5">Sân 5</button>
+  <button class="chip" data-t="7">Sân 7</button>
+  <button class="chip" data-t="11">Sân 11</button>
+</div>
+<div class="bar" id="modes">
+  <button class="chip on" data-m="63">63 tỉnh thành</button>
+  <button class="chip" data-m="34">34 tỉnh thành (mới, 2025)</button>
+</div>
+<div class="filters">
+  <input id="q" placeholder="Tìm tên đội, sân, quận...">
+  <select id="area"><option value="">Mọi tỉnh thành</option></select>
+</div>
+
+<div id="list"></div>
+<details class="price">
+  <summary>💰 Quảng cáo &amp; đẩy kèo nổi bật</summary>
+  <ul>
+    <li><b>⭐ Kèo nổi bật:</b> lên đầu danh sách, viền vàng — 20.000đ/ngày</li>
+    <li><b>Banner đầu trang:</b> 300.000đ/tuần</li>
+    <li><b>Quảng cáo giữa danh sách:</b> 150.000đ/tuần</li>
+    <li><b>Sân đối tác:</b> giới thiệu sân, nhận đặt sân — 500.000đ/tháng</li>
+  </ul>
+  <a class="btn" id="adBtn" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Liên hệ qua Zalo</a>
+</details>
+<p class="note">Kèo bạn đăng được lưu trên trình duyệt này.</p>
+</div>
+
+<dialog id="dlg">
+<div class="form">
+  <h2>Đăng kèo mới</h2>
+  <div><label>Tên đội</label><input id="fTeam" placeholder="VD: FC Anh Em"></div>
+  <div><label>Tỉnh / thành phố</label><select id="fProv"></select></div>
+  <div class="row">
+    <div><label>Tên sân</label><input id="fField" placeholder="VD: Sân Chảo Lửa"></div>
+    <div><label>Quận / huyện</label><input id="fArea" placeholder="VD: Quận 7"></div>
+  </div>
+  <div class="row">
+    <div><label>Ngày</label><input id="fDate" type="date"></div>
+    <div><label>Giờ</label><input id="fTime" type="time" value="19:00"></div>
+  </div>
+  <div class="row">
+    <div><label>Loại sân</label><select id="fType"><option>5</option><option>7</option><option>11</option></select></div>
+    <div><label>Trình độ</label><select id="fLv"><option>Giao lưu vui vẻ</option><option>Trung bình</option><option>Khá</option><option>Mạnh</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Tiền sân</label><select id="fFee"><option>Chia đôi</option><option>Đội đăng trả</option><option>Đội nhận trả</option><option>Thua trả</option></select></div>
+    <div><label>SĐT / Zalo</label><input id="fPhone" type="tel" placeholder="09xx xxx xxx"></div>
+  </div>
+  <div id="err" class="meta" style="color:#dc2626"></div>
+  <div class="acts">
+    <button class="btn ghost" id="cancel" type="button">Hủy</button>
+    <button class="btn" id="save" type="button">Đăng</button>
+  </div>
+</div>
+</dialog>
+
+<script>
+(function(){
+  var CFG={zalo:"0379887883",ads:[]}, KEY="capkeo_v1", state={type:"all",area:"",q:""}, opened={};
+  function ds(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  var seed=[
+    {id:"s1",team:"FC Sài Gòn Xanh",field:"Sân Chảo Lửa",prov:"TP Hồ Chí Minh",area:"Quận Tân Bình",date:ds(0),time:"20:00",type:"7",lv:"Trung bình",fee:"Chia đôi",vip:true,phone:"0901 234 567"},
+    {id:"s2",team:"Hà Nội Old Boys",field:"Sân Mỹ Đình Mini",prov:"Hà Nội",area:"Nam Từ Liêm",date:ds(1),time:"19:30",type:"5",lv:"Giao lưu vui vẻ",fee:"Thua trả",phone:"0912 345 678"},
+    {id:"s3",team:"Thủ Đức United",field:"Sân Phước Long",prov:"TP Hồ Chí Minh",area:"TP Thủ Đức",date:ds(1),time:"18:00",type:"7",lv:"Khá",fee:"Chia đôi",phone:"0933 456 789"},
+    {id:"s4",team:"Đà Nẵng Biển",field:"Sân Hòa Xuân",prov:"Đà Nẵng",area:"Cẩm Lệ",date:ds(2),time:"17:30",type:"11",lv:"Mạnh",fee:"Đội đăng trả",phone:"0945 567 890"},
+    {id:"s5",team:"Dân Văn Phòng FC",field:"Sân Phú Thọ",prov:"TP Hồ Chí Minh",area:"Quận 11",date:ds(3),time:"21:00",type:"5",lv:"Giao lưu vui vẻ",fee:"Chia đôi",phone:"0966 678 901"}
+  ];
+  var mine=[];
+  try{var raw=localStorage.getItem(KEY);if(raw)mine=JSON.parse(raw)||[];}catch(e){mine=[];}
+  function all(){return mine.concat(seed);}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(mine));}catch(e){}}
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function fmtDate(d){var p=d.split("-");if(p.length<3)return d;var t=new Date(p[0],p[1]-1,p[2]);var n=["CN","T2","T3","T4","T5","T6","T7"][t.getDay()];var today=ds(0),tom=ds(1);var l=d===today?"Hôm nay":d===tom?"Ngày mai":n;return l+" "+p[2]+"/"+p[1];}
+  var P63=["An Giang","Bà Rịa - Vũng Tàu","Bắc Giang","Bắc Kạn","Bạc Liêu","Bắc Ninh","Bến Tre","Bình Định","Bình Dương","Bình Phước","Bình Thuận","Cà Mau","Cần Thơ","Cao Bằng","Đà Nẵng","Đắk Lắk","Đắk Nông","Điện Biên","Đồng Nai","Đồng Tháp","Gia Lai","Hà Giang","Hà Nam","Hà Nội","Hà Tĩnh","Hải Dương","Hải Phòng","Hậu Giang","Hòa Bình","Hưng Yên","Khánh Hòa","Kiên Giang","Kon Tum","Lai Châu","Lâm Đồng","Lạng Sơn","Lào Cai","Long An","Nam Định","Nghệ An","Ninh Bình","Ninh Thuận","Phú Thọ","Phú Yên","Quảng Bình","Quảng Nam","Quảng Ngãi","Quảng Ninh","Quảng Trị","Sóc Trăng","Sơn La","Tây Ninh","Thái Bình","Thái Nguyên","Thanh Hóa","Thừa Thiên Huế","TP Hồ Chí Minh","Tiền Giang","Trà Vinh","Tuyên Quang","Vĩnh Long","Vĩnh Phúc","Yên Bái"];
+  var P34=["An Giang","Bắc Ninh","Cà Mau","Cần Thơ","Cao Bằng","Đà Nẵng","Đắk Lắk","Điện Biên","Đồng Nai","Đồng Tháp","Gia Lai","Hà Nội","Hà Tĩnh","Hải Phòng","Hưng Yên","Khánh Hòa","Lai Châu","Lâm Đồng","Lạng Sơn","Lào Cai","Nghệ An","Ninh Bình","Phú Thọ","Quảng Ngãi","Quảng Ninh","Quảng Trị","Sơn La","Tây Ninh","Thái Nguyên","Thanh Hóa","TP Hồ Chí Minh","TP Huế","Tuyên Quang","Vĩnh Long"];
+  var mode="63";
+  function plist(){return mode==="63"?P63:P34;}
+  function areas(){var c={};all().forEach(function(k){if(k.prov)c[k.prov]=(c[k.prov]||0)+1;});var cur=$("area").value,cf=$("fProv").value;$("area").innerHTML='<option value="">Mọi tỉnh thành</option>'+plist().map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+(c[x]?' ('+c[x]+')':'')+'</option>';}).join("");$("fProv").innerHTML=plist().map(function(x){return '<option>'+esc(x)+'</option>';}).join("");$("area").value=cur;$("fProv").value=cf||"TP Hồ Chí Minh";if($("fProv").selectedIndex<0)$("fProv").selectedIndex=0;}
+  function render(){
+    var q=state.q.toLowerCase();
+    var items=all().filter(function(k){
+      return (state.type==="all"||k.type===state.type)&&(!state.area||k.prov===state.area)&&(!q||(k.team+" "+k.field+" "+k.area+" "+(k.prov||"")).toLowerCase().indexOf(q)>-1);
+    }).sort(function(a,b){if(!!a.vip!==!!b.vip)return a.vip?-1:1;return (a.date+a.time)<(b.date+b.time)?-1:1;});
+    if(!items.length){$("list").innerHTML='<div class="empty">Chưa có kèo nào phù hợp.<br>Hãy là người đăng kèo đầu tiên!</div>';return;}
+    var htm=items.map(function(k){
+      var own=String(k.id).indexOf("m")===0;
+      var ph=String(k.phone).replace(/\s/g,"");
+      return '<div class="card'+(k.vip?' vip':'')+'"><div class="top"><div><div class="team">'+(k.vip?'⭐ ':'')+esc(k.team)+(own?' <span class="tag">Kèo của bạn</span>':'')+'</div><div class="meta">'+esc(k.field)+' · '+esc(k.area)+(k.prov?', '+esc(k.prov):'')+'</div></div><div class="time">'+esc(k.time)+'<br>'+esc(fmtDate(k.date))+'</div></div>'
+      +'<div class="tags"><span class="tag">Sân '+esc(k.type)+'</span><span class="tag">'+esc(k.lv)+'</span><span class="tag">Tiền sân: '+esc(k.fee)+'</span></div>'
+      +(opened[k.id]?'<div class="contact">Liên hệ: <a href="tel:'+esc(ph)+'">'+esc(k.phone)+'</a> · <a href="https://zalo.me/'+esc(ph)+'" rel="noopener">Zalo</a></div>':'')
+      +'<div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="btn" data-open="'+esc(k.id)+'">'+(opened[k.id]?'Ẩn liên hệ':'Nhận kèo')+'</button>'+(own&&!k.vip?'<button class="btn ghost" data-boost="'+esc(k.id)+'">⭐ Đẩy nổi bật</button>':'')+(own?'<button class="btn ghost" data-del="'+esc(k.id)+'">Xóa</button>':'')+'</div></div>';
+    });
+    htm.splice(Math.min(2,htm.length),0,adBox());
+    $("list").innerHTML=htm.join("");
+  }
+  function zl(){return "https://zalo.me/"+CFG.zalo;}
+  function adBox(){
+    if(CFG.ads.length){var a=CFG.ads[Math.floor(Math.random()*CFG.ads.length)];return '<a class="ad" href="'+esc(a.url)+'" target="_blank" rel="noopener sponsored"><small>Tài trợ</small><b>'+esc(a.title)+'</b><br>'+esc(a.text||"")+'</a>';}
+    return '<a class="ad" href="'+zl()+'" target="_blank" rel="noopener"><small>Quảng cáo</small><b>Chỗ trống dành cho bạn</b><br>Liên hệ đặt banner cho sân, quán nước, shop thể thao</a>';
+  }
+  $("types").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(!t)return;state.type=t;Array.prototype.forEach.call($("types").children,function(c){c.classList.toggle("on",c===e.target);});render();});
+  $("q").addEventListener("input",function(){state.q=this.value;render();});
+  $("area").addEventListener("change",function(){state.area=this.value;render();});
+  $("modes").addEventListener("click",function(e){var m=e.target.getAttribute("data-m");if(!m)return;mode=m;state.area="";$("area").value="";Array.prototype.forEach.call($("modes").children,function(c){c.classList.toggle("on",c===e.target);});areas();render();});
+  $("list").addEventListener("click",function(e){
+    var o=e.target.getAttribute("data-open"),d=e.target.getAttribute("data-del");
+    if(o){opened[o]=!opened[o];render();}
+    if(e.target.getAttribute("data-boost")){window.open(zl(),"_blank","noopener");}
+    if(d){mine=mine.filter(function(k){return k.id!==d;});save();areas();render();}
+  });
+  $("openBtn").addEventListener("click",function(){$("err").textContent="";$("fDate").value=ds(1);$("dlg").showModal();});
+  $("cancel").addEventListener("click",function(){$("dlg").close();});
+  $("save").addEventListener("click",function(){
+    var k={id:"m"+Date.now(),prov:$("fProv").value,team:$("fTeam").value.trim(),field:$("fField").value.trim(),area:$("fArea").value.trim(),date:$("fDate").value,time:$("fTime").value,type:$("fType").value,lv:$("fLv").value,fee:$("fFee").value,phone:$("fPhone").value.trim()};
+    if(!k.team||!k.field||!k.area||!k.date||!k.time||!k.phone){$("err").textContent="Vui lòng điền đủ các thông tin.";return;}
+    mine.unshift(k);save();
+    ["fTeam","fField","fArea","fPhone"].forEach(function(i){$(i).value="";});
+    $("dlg").close();areas();render();
+  });
+  $("topAd").innerHTML=adBox();$("adBtn").href=zl();
+  areas();render();
+})();
+</script>
+</body>
+</html>
